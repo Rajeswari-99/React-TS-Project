@@ -1,0 +1,12 @@
+
+{
+  "users": [
+    { "id": 1, "name": "Alice Johnson", "role": "Admin" },
+    { "id": 2, "name": "Bob Singh", "role": "Editor" },
+    { "id": 3, "name": "Chen Li", "role": "Viewer" }
+  ],
+  "meta": {
+    "count": 3,
+    "generatedAt": "2026-02-05T12:00:00Z"
+  }
+}

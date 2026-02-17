@@ -1,50 +1,34 @@
-import { useEffect, useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import FunctionalComponent from './components/FunctionalComponent'
-import MyComponent from './components/ClassComponent'
+import React, { Suspense, useMemo } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router";
+import routes from "./Routes.tsx";
+import { Box, CircularProgress } from "@mui/material";
 
-function App() {
-  const [count, setCount] = useState(0)
-   const [userName, setName] = useState("raaji");
-  
-  // useEffect (()=>{
-  //   setName("Rajeswari");
-  // },[]);
- const clickName = (e: React.MouseEvent<HTMLButtonElement>) => {
-  setName("Rajeswari");
-  console.log("Hello");
-  setCount(2)};
+const LoadingSpinner = React.memo(() => (
+  <Box
+    sx={{
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      minHeight: "80vh",
+      color: "#000000",
+    }}
+  >
+    <CircularProgress sx={{ color: "#000000" }} />
+  </Box>
+));
+
+export default function App(): React.ReactElement {
+  const router = useMemo(() => createBrowserRouter(routes), []);
+
+  const fallback = useMemo(() => <LoadingSpinner />, []);
+
+  // if (true) {
+  //   return <LoadingSpinner />;
+  // }
+
   return (
-    <>
-      <FunctionalComponent  message={userName}/>
-    
-      <button name='BUTTON' onClick={clickName} >
-            CLICK NAME
-      </button>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Suspense fallback={fallback}>
+      <RouterProvider router={router} />
+    </Suspense>
+  );
 }
-
-export default App
